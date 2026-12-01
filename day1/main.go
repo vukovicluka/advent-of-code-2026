@@ -23,7 +23,7 @@ func main() {
 	}
 
 	sorted := slices.SortedFunc(maps.Keys(counts), func(a,b string) int {
-		return cmp.Compare(counts[b], counts[a])
+		return cmp.Compare(counts[a], counts[b])
 	})
 
 	top3 := sorted[:min(3, len(sorted))]
