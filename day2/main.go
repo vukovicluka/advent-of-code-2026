@@ -2,7 +2,9 @@ package main
 
 import (
 	"advent-of-code-2026/utils"
+	"cmp"
 	"log"
+	"slices"
 	"strings"
 )
 
@@ -16,8 +18,22 @@ func main() {
 	pattern := "roygbv"
 	patternRepeated := strings.Repeat(pattern, len(program) * 2)
 
+	weights := map[rune]int{
+		'r': 6,
+		'v': 5,
+		'b': 4,
+		'g': 3,
+		'y': 2,
+		'o': 1,
+	}
+
+	optimized := []rune(program)
+	slices.SortFunc(optimized, func(a, b rune) int {
+		return cmp.Compare(weights[b], weights[a])
+	})
+
 	distance := 0
-	for i, ch := range program {
+	for i, ch := range optimized {
 		counter := 0
 		for j, pch := range patternRepeated {
 			if i == 0 && j == 0 && ch == pch {
