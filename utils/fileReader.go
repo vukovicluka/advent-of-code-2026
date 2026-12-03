@@ -25,3 +25,17 @@ func ReadLines(path string) ([]string, error) {
 
 	return lines, nil
 }
+
+func ReadGrid(path string) ([][]byte, error) {
+	lines, err := ReadLines(path)
+	if err != nil {
+		return nil, err
+	}
+
+	grid := make([][]byte, len(lines))
+	for i, line := range lines {
+		grid[i] = []byte(line)
+	}
+
+	return grid, nil
+}
